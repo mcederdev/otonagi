@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0b1215">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="site">
@@ -178,6 +178,40 @@
       </div>
     </section>
 
+    <section class="block alt sleep" id="sleep">
+      <div class="wrap">
+        <p class="eyebrow">Sleep with Otonagi</p>
+        <h2>Ten hours of rain</h2>
+        <p class="lead">Ame's steady rain and soft piano, made with the app's own sounds and played the way the app plays them, so no phrase comes back. The screen stays dark, so you can leave it on all night.</p>
+        <div class="videos">
+          <figure class="video">
+            <a class="yt" href="https://youtu.be/0xHTpgTHq94" data-yt="0xHTpgTHq94" data-title="Rain and soft piano for sleep, 10 hours, dark screen">
+              <svg class="poster" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <radialGradient id="vg" cx="50%" cy="70%" r="70%"><stop offset="0" stop-color="#22343c"/><stop offset="1" stop-color="#0b1215"/></radialGradient>
+                </defs>
+                <rect width="1600" height="900" fill="url(#vg)"/>
+                <g class="rain">
+                  <line x1="180" y1="-60" x2="168" y2="40"/><line x1="420" y1="-160" x2="408" y2="-60"/><line x1="610" y1="-20" x2="598" y2="80"/>
+                  <line x1="830" y1="-120" x2="818" y2="-20"/><line x1="1040" y1="-40" x2="1028" y2="60"/><line x1="1250" y1="-200" x2="1238" y2="-100"/>
+                  <line x1="1450" y1="-80" x2="1438" y2="20"/><line x1="300" y1="-260" x2="288" y2="-160"/><line x1="960" y1="-280" x2="948" y2="-180"/>
+                  <line x1="1340" y1="-330" x2="1328" y2="-230"/><line x1="720" y1="-360" x2="708" y2="-260"/><line x1="90" y1="-400" x2="78" y2="-300"/>
+                </g>
+                <rect y="700" width="1600" height="200" fill="#0b1215" opacity="0.55"/>
+                <g class="drops"><ellipse cx="420" cy="780" rx="70" ry="8"/><ellipse cx="1120" cy="810" rx="90" ry="10"/><ellipse cx="760" cy="760" rx="60" ry="7"/></g>
+                <text x="800" y="200" text-anchor="middle" class="k">雨</text>
+              </svg>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="len">10:00:00</span>
+              <span class="sr">Play the 10-hour rain video</span>
+            </a>
+            <figcaption>Ame, rain and soft piano<span>10 hours, dark screen · <a href="https://youtu.be/0xHTpgTHq94">Watch on YouTube</a></span></figcaption>
+          </figure>
+        </div>
+        <p class="moods-note">More long nights to come on <a href="https://www.youtube.com/@OtonagiApp">our YouTube channel</a>. In the app, every mood fades out on a sleep timer.</p>
+      </div>
+    </section>
+
     <div class="night closing">
       <p>Let the water settle.</p>
       <p class="muted">Otonagi for iPhone, iOS 17 and later.</p>
@@ -238,6 +272,17 @@
     document.querySelectorAll('.flip').forEach(function (c) {
       c.addEventListener('click', function () {
         c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      });
+    });
+    document.querySelectorAll('.yt').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0&modestbranding=1';
+        f.title = a.dataset.title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        a.replaceWith(f);
       });
     });
   </script>
