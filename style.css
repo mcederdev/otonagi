@@ -202,6 +202,7 @@ h2 {
 .feature .glyph {
   font-family: var(--serif); font-size: 34px; line-height: 1; color: var(--water); display: block; margin-bottom: 18px;
 }
+.feature .glyph .gm { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink-soft); margin-left: 10px; vertical-align: middle; }
 .feature svg.glyph { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .feature h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; margin: 0 0 6px; }
 .feature p { margin: 0; color: var(--ink-soft); font-size: 16px; line-height: 1.65; }
